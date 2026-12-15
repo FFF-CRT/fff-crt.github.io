@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="yandex-verification" content="4f2a0dcb7080ca79" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOLT — читы для CS2</title>
+<!--
+  VOLT — сайт продажи читов для CS2.
+  • Тарифы: Standard/Pro/Premium (199/299/399 ₽).
+  • Оплата: попап с Telegram @Chfdfk и QR-кодом.
+  • Дизайн: Стекло (Glassmorphism) + Вода (Liquid/Water effects).
+  • Исправлено: бегущая строка ровная, текст не обрезается.
+  • QR-код: положите свой файл рядом с index.html под именем qr.png.
+-->
+<style>
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0d;--bg2:#0e0e12;--card:#121218;--line:#22222e;--line2:#2c2c3a;
+  --text:#f2f2f5;--muted:#9a9aa8;--dim2:#62626f;
+  --acc:#ff7a18;--acc2:#ff9d4d;--acc-deep:#ff5c00;
+  --dim:rgba(255,122,24,.09);--r:18px;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:15px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:hidden}
+::selection{background:var(--acc);color:#160a00}
+
+/* ---------- фоновые слои (Вода/Жидкость) ---------- */
+#bg{position:fixed;inset:0;z-index:0;opacity:.55}
+.orb{position:fixed;border-radius:50%;filter:blur(110px);z-index:0;opacity:.16;pointer-events:none; mix-blend-mode: screen;}
+.orb.o1{width:560px;height:560px;background:var(--acc);top:-180px;left:-140px;animation:drift1 16s ease-in-out infinite alternate, pulseFluid 4s infinite alternate;}
+.orb.o2{width:460px;height:460px;background:#ff4d00;bottom:-160px;right:-120px;animation:drift2 20s ease-in-out infinite alternate, pulseFluid 5s infinite alternate-reverse;}
+.orb.o3{width:300px;height:300px;background:#ff5c00;bottom:20%;left:20%;animation:drift3 12s ease-in-out infinite alternate;}
+
+@keyframes drift1{to{transform:translate(120px,90px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-100px,-70px) scale(.9)}}
+@keyframes drift3{to{transform:translate(50px, -50px) scale(1.2)}}
+@keyframes pulseFluid {
+  0% { filter: blur(110px) hue-rotate(0deg); }
+  100% { filter: blur(120px) hue-rotate(15deg); }
+}
+
+#grid{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);
+          mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%)}
+#cursor{position:fixed;width:520px;height:520px;border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,122,24,.10),transparent 62%);
+  transform:translate(-50%,-50%);transition:opacity .4s}
+header,main,footer{position:relative;z-index:1}
+
+/* ---------- шапка (Стекло) ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+  padding:15px 6vw;backdrop-filter:blur(16px);background:rgba(10,10,13,.6);border-bottom:1px solid var(--line);
+  transition:transform .3s}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.26em;font-size:15px;text-decoration:none;color:var(--text)}
+.logo .bolt{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;
+  background:var(--dim);border:1px solid rgba(255,122,24,.4);color:var(--acc);font-size:14px;
+  animation:boltPulse 2.4s ease-in-out infinite}
+@keyframes boltPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,122,24,0)}50%{box-shadow:0 0 22px 2px rgba(255,122,24,.35)}}
+nav{display:flex;gap:30px;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;position:relative;transition:color .3s}
+nav a::after{content:'';position:absolute;left:0;bottom:-5px;width:100%;height:2px;border-radius:2px;
+  background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+nav a:hover{color:var(--text)}
+nav a:hover::after{transform:scaleX(1)}
+
+/* ---------- hero ---------- */
+.hero{min-height:96vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:140px 6vw 80px;position:relative;
+  perspective: 1000px;}
+.tag{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;letter-spacing:.22em;color:var(--acc);
+  border:1px solid rgba(255,122,24,.35);background:var(--dim);border-radius:30px;padding:8px 18px;margin-bottom:30px;
+  animation: fadeInUp .8s ease-out both; backdrop-filter: blur(10px);}
+.tag .live{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,122,24,.6)}70%{box-shadow:0 0 0 10px rgba(255,122,24,0)}100%{box-shadow:0 0 0 0 rgba(255,122,24,0)}}
+h1{font-size:clamp(36px,6.2vw,68px);font-weight:800;letter-spacing:-.025em;line-height:1.08;
+  transform-style: preserve-3d; transform: translateZ(0);
+  animation: textGlow 3s ease-in-out infinite alternate;}
+@keyframes textGlow {
+  from { text-shadow: 0 0 18px rgba(255,122,24,.55); }
+  to { text-shadow: 0 0 30px rgba(255,122,24,.8), 0 0 60px rgba(255,92,0,.5); }
+}
+h1 em{font-style:normal;color:var(--acc)}
+.hero p{color:var(--muted);margin:24px 0 40px;font-size:16.5px;max-width:540px;animation: fadeInUp 1s ease-out .2s both}
+
+/* ---------- Кнопки (Стекло + Вода) ---------- */
+.btn{position:relative;display:inline-block;border:0;border-radius:13px;font:700 15px/1 inherit;padding:17px 36px;cursor:pointer;
+  transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s,background .3s,color .3s;text-decoration:none;overflow:hidden;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);}
+  
+/* Основная кнопка: Жидкий градиент */
+.btn.primary{
+  background: linear-gradient(135deg, var(--acc) 0%, var(--acc-deep) 100%);
+  color: #1c0b00;
+  box-shadow: 0 4px 15px rgba(255, 122, 24, 0.4), inset 0 2px 5px rgba(255,255,255,0.3);
+  animation: btnPulse 2s infinite;
+}
+.btn.primary::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 100%);
+  border-radius: 13px; pointer-events: none;
+}
+@keyframes btnPulse {
+  0% { box-shadow: 0 4px 15px rgba(255, 122, 24, 0.4); }
+  50% { box-shadow: 0 6px 25px rgba(255, 122, 24, 0.7); transform: scale(1.02); }
+  100% { box-shadow: 0 4px 15px rgba(255, 122, 24, 0.4); }
+}
+.btn.primary:hover{transform:translateY(-3px) scale(1.03); box-shadow: 0 8px 30px rgba(255, 122, 24, 0.6);}
+.btn.primary:active{transform:translateY(1px) scale(0.98);}
+
+/* Стекло кнопка */
+.btn.glass{
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+  box-shadow: var(--glass-shadow);
+}
+.btn.glass:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--acc);
+  box-shadow: 0 0 20px rgba(255, 122, 24, 0.3);
+  transform: translateY(-2px);
+}
+
+/* ---------- бегущая строка (Исправлено) ---------- */
+.ticker{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;
+  background:rgba(14,14,18,.55);backdrop-filter:blur(8px);padding:13px 0;white-space:nowrap;
+  width: 100%; position: relative; margin-bottom: 60px;
+  /* Убран skew для ровности */
+}
+.ticker::before, .ticker::after {
+  content: ""; position: absolute; top: 0; width: 100px; height: 100%; z-index: 2;
+  pointer-events: none;
+}
+.ticker::before { left: 0; background: linear-gradient(to right, var(--bg) 0%, transparent 100%); }
+.ticker::after { right: 0; background: linear-gradient(to left, var(--bg) 0%, transparent 100%); }
+
+.ticker-inner{display: inline-block; animation: tick 35s linear infinite;
+  font-size:12px;font-weight:800;letter-spacing:.32em;color:var(--dim2)}
+.ticker-inner b{color:var(--acc);font-weight:800;text-shadow:0 0 14px rgba(255,122,24,.5)}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ---------- шаги (Стекло) ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:960px;margin:0 auto 120px;padding:90px 6vw 0; position: relative;}
+.step{position:relative;background: var(--glass-bg);border:1px solid var(--glass-border);
+  border-radius:var(--r);padding:28px 24px;transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .4s,box-shadow .4s;overflow:hidden;
+  backdrop-filter: blur(10px);}
+.step::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,122,24,.6),transparent);transform:scaleX(0);transition:transform .5s ease}
+.step:hover{transform:translateY(-6px);border-color:rgba(255,122,24,.35);box-shadow:0 20px 50px rgba(0,0,0,.5); background: rgba(255, 255, 255, 0.08);}
+.step:hover::before{transform:scaleX(1)}
+.step .n{font-size:48px;font-weight:800;color:transparent;-webkit-text-stroke:1px rgba(255,122,24,.75);line-height:1}
+.step h4{margin:16px 0 6px;font-size:15.5px}
+.step p{color:var(--muted);font-size:13.5px}
+
+/* ---------- тарифы (Стекло + 3D) ---------- */
+.sect{max-width:1080px;margin:0 auto;padding:110px 6vw 120px}
+.sect h2{font-size:clamp(24px,3.4vw,38px);font-weight:800;letter-spacing:-.01em;text-align:center}
+.sect .sub{color:var(--muted);text-align:center;margin:10px 0 48px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;perspective:1200px}
+.card{position:relative;background: var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--r);padding:32px 28px;
+  display:flex;flex-direction:column;transition:border-color .4s,box-shadow .4s;transform-style:preserve-3d;will-change:transform;
+  backdrop-filter: blur(15px); box-shadow: var(--glass-shadow);}
+.card:hover{border-color:rgba(255,122,24,.45);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 34px rgba(255,122,24,.09)}
+.card.hot{border-color:transparent;background:linear-gradient(180deg,rgba(255,122,24,.1),var(--glass-bg) 45%)}
+.card.hot::before{content:'';position:absolute;inset:-1px;border-radius:19px;padding:1.5px;z-index:-1;
+  background:conic-gradient(from var(--ang),transparent 0 8%,var(--acc) 16%,#ffc48a 20%,transparent 32%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;animation:orbit 4.5s linear infinite}
+@keyframes orbit{to{--ang:360deg}}
+.badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  background:linear-gradient(135deg,var(--acc),var(--acc-deep));color:#1c0b00;
+  font-size:10.5px;font-weight:800;letter-spacing:.16em;padding:5px 14px;border-radius:20px;
+  box-shadow:0 4px 18px rgba(255,110,10,.45); animation: bounceIn .8s cubic-bezier(.34,1.56,.64,1);}
+@keyframes bounceIn {
+  0% { transform: translateX(-50%) scale(0.5); opacity: 0; }
+  60% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+  100% { transform: translateX(-50%) scale(1); }
+}
+.card h3{font-size:13px;letter-spacing:.28em;color:var(--muted);font-weight:800}
+.card.hot h3{color:var(--acc);text-shadow:0 0 16px rgba(255,122,24,.4)}
+.price{margin:18px 0 4px;display:flex;align-items:baseline;gap:8px}
+.price b{font-size:36px;font-weight:800}
+.price small{color:var(--muted);font-size:12.5px}
+ul{list-style:none;margin:18px 0 28px;flex:1}
+li{padding:7.5px 0 7.5px 28px;position:relative;color:#cfcfdc;font-size:14px;border-bottom:1px dashed rgba(255,255,255,.055);transition:color .25s,padding-left .25s}
+li::before{content:'';position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:50%;
+  background:var(--acc);box-shadow:0 0 10px rgba(255,122,24,.7)}
+li:hover{color:#fff;padding-left:32px}
+.card .btn{width:100%;text-align:center}
+
+/* ---------- faq ---------- */
+.faq{max-width:730px;margin:0 auto;padding:0 6vw 120px}
+.faq h2{text-align:center;margin-bottom:36px;font-size:clamp(24px,3.4vw,38px);font-weight:800}
+details{background: var(--glass-bg);border:1px solid var(--glass-border);border-radius:13px;margin-bottom:12px;overflow:hidden;transition:border-color .3s,box-shadow .3s;
+  backdrop-filter: blur(5px);}
+details[open]{border-color:rgba(255,122,24,.4);box-shadow:0 0 26px rgba(255,122,24,.07)}
+summary{cursor:pointer;padding:19px 24px;font-weight:600;list-style:none;position:relative;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);color:var(--acc);font-size:21px;transition:transform .35s cubic-bezier(.22,1,.36,1),text-shadow .3s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg);text-shadow:0 0 14px rgba(255,122,24,.7)}
+details p{padding:0 24px 20px;color:var(--muted);font-size:14px; animation: fadeIn .5s ease;}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+footer{border-top:1px solid var(--line);padding:30px 6vw;text-align:center;color:var(--dim2);font-size:12.5px;letter-spacing:.06em}
+footer b{color:var(--acc);font-weight:800}
+
+/* ---------- модалка оплаты (Стекло) ---------- */
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(5,5,8,.74);backdrop-filter:blur(9px);
+  display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s}
+.overlay.show{opacity:1;pointer-events:auto}
+.modal{width:min(470px,92vw);max-height:92vh;overflow-y:auto;background:linear-gradient(180deg,#15151c,var(--card));border:1px solid var(--line2);border-radius:var(--r);
+  padding:34px;position:relative;transform:translateY(26px) scale(.95);transition:transform .45s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 50px rgba(255,122,24,.06); backdrop-filter: blur(20px);}
+.overlay.show .modal{transform:none}
+.modal::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,122,24,.8),transparent)}
+.modal h3{font-size:21px;margin-bottom:18px}
+.x{position:absolute;background:none;border:0;color:var(--muted);font-size:23px;cursor:pointer;right:18px;top:12px;transition:color .25s,transform .25s}
+.x:hover{color:var(--acc);transform:rotate(90deg)}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.08);font-size:14px}
+.row span{color:var(--muted)}
+.row.total b{color:var(--acc);font-size:17px;text-shadow:0 0 16px rgba(255,122,24,.45)}
+.tg-hint{color:var(--muted);font-size:13.5px;margin:20px 0 14px;text-align:center}
+.tg-box{display:flex;gap:18px;align-items:center;background:var(--dim);border:1px dashed rgba(255,122,24,.5);
+  border-radius:14px;padding:18px; transition: transform .3s; backdrop-filter: blur(5px);}
+.tg-box:hover { transform: scale(1.02); }
+.qr{width:132px;height:132px;border-radius:10px;background:#fff;padding:6px;flex-shrink:0;
+  box-shadow:0 0 26px rgba(255,122,24,.25);image-rendering:pixelated}
+.tg-info{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tg-info span{font-size:10.5px;letter-spacing:.18em;color:var(--muted);font-weight:800}
+.tg-user{display:flex;align-items:center;gap:8px}
+.tg-user b{font:800 19px/1 "Segoe UI",sans-serif;color:var(--acc);text-shadow:0 0 14px rgba(255,122,24,.5);word-break:break-all}
+.copy{background:var(--bg2);border:1px solid var(--line2);color:var(--acc);border-radius:9px;padding:7px 12px;
+  font:700 11.5px inherit;cursor:pointer;white-space:nowrap;transition:.25s}
+.copy:hover{border-color:var(--acc);box-shadow:0 0 14px rgba(255,122,24,.25)}
+.tg-info .btn{padding:13px 18px;font-size:14px;text-align:center}
+.tiny{margin-top:15px;text-align:center;color:var(--dim2);font-size:12px;line-height:1.6}
+.tiny b{color:var(--muted)}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .75s ease,transform .75s cubic-bezier(.22,1,.36,1)}
+.reveal.on{opacity:1;transform:none}
+.cards .reveal:nth-child(2){transition-delay:.12s}
+.cards .reveal:nth-child(3){transition-delay:.24s}
+.steps .reveal:nth-child(2){transition-delay:.12s}
+.steps .reveal:nth-child(3){transition-delay:.24s}
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+@media(max-width:900px){
+  .cards,.steps{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto}
+  nav{display:none}
+  #cursor{display:none}
+  .tg-box{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+<div class="orb o3"></div>
+<div id="grid"></div>
+<div id="cursor"></div>
+
+<header>
+  <a class="logo" href="#"><span class="bolt">&#9889;</span>VOLT</a>
+  <nav>
+    <a href="#tariffs">Тарифы</a>
+    <a href="#how">Как работает</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="tag reveal on"><span class="live"></span>CS2 · ВНЕШНИЙ ЧИТ · ОБНОВЛЕНИЕ 2026</div>
+    <h1 class="reveal on">Читы для CS2.<br><em>Без лишнего.</em></h1>
+    <p class="reveal on">Три тарифа — Standard, Pro, Premium. Выбрал, написал в Telegram, получил чит. Всё.</p>
+    <a class="btn primary" href="#tariffs">Выбрать тариф</a>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <!-- Исправлено: контент продублирован 3 раза для плавности -->
+    <div class="ticker-inner">
+      WALLHACK ◆ FOV CHANGER ◆ BUNNYHOP ◆ TRIGGERBOT ◆ AIMBOT ◆
+      WALLHACK ◆ FOV CHANGER ◆ BUNNYHOP ◆ TRIGGERBOT ◆ AIMBOT ◆
+      WALLHACK ◆ FOV CHANGER ◆ BUNNYHOP ◆ TRIGGERBOT ◆ AIMBOT ◆
+      WALLHACK ◆ FOV CHANGER ◆ BUNNYHOP ◆ TRIGGERBOT ◆ AIMBOT ◆
+      WALLHACK ◆ FOV CHANGER ◆ BUNNYHOP ◆ TRIGGERBOT ◆ AIMBOT ◆
+    </div>
+  </div>
+
+  <section class="steps" id="how">
+    <div class="step reveal"><div class="n">01</div><h4>Выбери тариф</h4><p>Standard, Pro или Premium — нажми «Оплатить».</p></div>
+    <div class="step reveal"><div class="n">02</div><h4>Напиши в Telegram</h4><p>В окне оплаты — мой контакт и QR-код. Напиши, какой тариф хочешь.</p></div>
+    <div class="step reveal"><div class="n">03</div><h4>Получи чит</h4><p>После оплаты архив с читом и лицензией придёт прямо в Telegram.</p></div>
+  </section>
+
+  <section class="sect" id="tariffs">
+    <h2 class="reveal">Тарифы</h2>
+    <p class="sub reveal">Один чит — три набора функций. Оплата — через Telegram.</p>
+
+    <div class="cards">
+      <article class="card reveal" data-tilt>
+        <h3>STANDARD</h3>
+        <div class="price"><b>199 ₽</b><small>навсегда</small></div>
+        <ul>
+          <li>WallHack (видеть сквозь стены)</li>
+          <li>FOV Changer (широкий обзор)</li>
+        </ul>
+        <button class="btn glass" data-buy="standard">Оплатить</button>
+      </article>
+
+      <article class="card hot reveal" data-tilt>
+        <span class="badge">ПОПУЛЯРНЫЙ</span>
+        <h3>PRO</h3>
+        <div class="price"><b>299 ₽</b><small>навсегда</small></div>
+        <ul>
+          <li>WallHack (видеть сквозь стены)</li>
+          <li>FOV Changer (широкий обзор)</li>
+          <li>BunnyHop (распрыжка)</li>
+          <li>TriggerBot (автострел)</li>
+        </ul>
+        <button class="btn primary" data-buy="pro">Оплатить</button>
+      </article>
+
+      <article class="card reveal" data-tilt>
+        <h3>PREMIUM</h3>
+        <div class="price"><b>399 ₽</b><small>навсегда</small></div>
+        <ul>
+          <li>Всё из Pro: ВХ, обзор, распрыжка, автострел</li>
+          <li>AimBot (наведение на врага)</li>
+        </ul>
+        <button class="btn glass" data-buy="premium">Оплатить</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2 class="reveal">FAQ</h2>
+    <details class="reveal"><summary>Как я получу чит после оплаты?</summary>
+      <p>Напишите в Telegram (@Chfdfk) — после оплаты архив с читом и персональной лицензией придёт прямо в чат.</p></details>
+    <details class="reveal"><summary>Как оплачивать?</summary>
+      <p>Выберите тариф, нажмите «Оплатить» — в окне появится Telegram и QR-код. Способ оплаты согласуете в переписке.</p></details>
+    <details class="reveal"><summary>Как запустить чит?</summary>
+      <p>Распакуйте архив, положите license.key рядом с VOLT_Cheat.exe и запустите его от имени администратора. Подробная инструкция идёт внутри архива.</p></details>
+    <details class="reveal"><summary>Антивирус ругается на exe — это нормально?</summary>
+      <p>Да, упакованные exe часто ловятся ложно. Добавьте файл в исключения антивируса.</p></details>
+    <details class="reveal"><summary>Это безопасно?</summary>
+      <p>Любой чит для CS2 — это риск бана VAC. Мы держим софт актуальным, но гарантий от бана не даёт никто.</p></details>
+  </section>
+</main>
+
+<footer>VOLT © 2026 — <b>читы для CS2</b></footer>
+
+<!-- окно оплаты -->
+<div class="overlay" id="m-pay">
+  <div class="modal">
+    <button class="x" data-close>&times;</button>
+    <h3>Оплата</h3>
+    <div class="row"><span>Тариф</span><b id="p-plan"></b></div>
+    <div class="row total"><span>К оплате</span><b id="p-price"></b></div>
+
+    <p class="tg-hint">Напишите мне в Telegram — укажите тариф, и я пришлю способ оплаты и файлы</p>
+
+    <div class="tg-box">
+      <img class="qr" src="qr.png" alt="QR-код Telegram"
+           onerror="this.onerror=null;this.src='https://api.qrserver.com/v1/create-qr-code/?size=440x440&amp;data=https%3A%2F%2Ft.me%2FChfdfk'">
+      <div class="tg-info">
+        <span>TELEGRAM</span>
+        <div class="tg-user">
+          <b>@Chfdfk</b>
+          <button class="copy" id="copy-tg">Копировать</button>
+        </div>
+        <a class="btn primary" href="https://t.me/Chfdfk" target="_blank" rel="noopener">Написать в Telegram</a>
+      </div>
+    </div>
+
+    <p class="tiny">Наведите камеру телефона на QR-код или нажмите кнопку.
+      <br>После оплаты архив с читом и лицензией придёт в этот чат Telegram.</p>
+  </div>
+</div>
+
+<script>
+const qs = s => document.querySelector(s);
+const qsa = s => document.querySelectorAll(s);
+
+/* ---------- кинетический фон: частицы + связи ---------- */
+const cv = qs('#bg'), cx = cv.getContext('2d');
+let W, H;
+function resize(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+addEventListener('resize', resize); resize();
+const pts = [];
+const N = Math.min(70, Math.floor(innerWidth / 22));
+for (let i = 0; i < N; i++) pts.push({
+  x: Math.random()*W, y: Math.random()*H,
+  vx: (Math.random()-.5)*.35, vy: (Math.random()-.5)*.35,
+  r: Math.random()*1.6+.6
+});
+(function tick(){
+  cx.clearRect(0,0,W,H);
+  for (const p of pts){
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+    cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7);
+    cx.fillStyle = 'rgba(255,140,50,.5)'; cx.fill();
+  }
+  for (let i = 0; i < pts.length; i++) for (let j = i+1; j < pts.length; j++){
+    const a = pts[i], b = pts[j], dx = a.x-b.x, dy = a.y-b.y, d = dx*dx + dy*dy;
+    if (d < 16900){
+      cx.strokeStyle = 'rgba(255,122,24,' + ((1 - d/16900) * .14) + ')';
+      cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
+    }
+  }
+  requestAnimationFrame(tick);
+})();
+
+/* ---------- свечение за курсором ---------- */
+const cur = qs('#cursor');
+let mx = innerWidth/2, my = innerHeight/2, cx2 = mx, cy2 = my;
+addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.opacity = 1; });
+(function follow(){
+  cx2 += (mx - cx2) * .07; cy2 += (my - cy2) * .07;
+  cur.style.left = cx2 + 'px'; cur.style.top = cy2 + 'px';
+  requestAnimationFrame(follow);
+})();
+
+/* ---------- появление при скролле ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }
+}), {threshold:.15});
+qsa('.reveal').forEach(el => io.observe(el));
+
+/* ---------- 3D-наклон карточек ---------- */
+qsa('[data-tilt]').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const rx = ((e.clientY - r.top) / r.height - .5) * -7;
+    const ry = ((e.clientX - r.left) / r.width - .5) * 7;
+    card.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-6px)';
+  });
+  card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+});
+
+/* ---------- тарифы ---------- */
+const PLANS = {
+  standard: { name: 'Standard',  price: 199 },
+  pro:      { name: 'Pro',       price: 299 },
+  premium:  { name: 'Premium',   price: 399 },
+};
+
+/* ---------- окно оплаты ---------- */
+qsa('[data-buy]').forEach(b => b.addEventListener('click', () => {
+  const plan = PLANS[b.dataset.buy];
+  qs('#p-plan').textContent = plan.name;
+  qs('#p-price').textContent = plan.price + ' ₽';
+  qs('#m-pay').classList.add('show');
+}));
+qsa('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('.overlay').classList.remove('show')));
+qsa('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) o.classList.remove('show'); }));
+addEventListener('keydown', e => { if (e.key === 'Escape') qsa('.overlay.show').forEach(o => o.classList.remove('show')); });
+
+/* ---------- копирование ника ---------- */
+qs('#copy-tg').addEventListener('click', () => {
+  const t = '@Chfdfk';
+  const done = () => {
+    const btn = qs('#copy-tg');
+    btn.textContent = 'Скопировано ✓';
+    setTimeout(() => btn.textContent = 'Копировать', 1500);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done).catch(() => fb(t, done));
+  } else fb(t, done);
+});
+function fb(t, done){
+  const ta = document.createElement('textarea');
+  ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = 0;
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch(e){}
+  document.body.removeChild(ta); done();
+}
+</script>
+</body>
+</html>
